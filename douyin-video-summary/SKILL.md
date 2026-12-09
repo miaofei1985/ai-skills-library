@@ -2,6 +2,7 @@
 name: douyin-video-summary
 description: 抖音短视频链接 → 无水印视频下载 → 语音转文字逐字稿 → 内容总结。当用户提供抖音分享链接/口令(含 v.douyin.com 短链)并要求"总结视频内容""看看这个视频讲了什么""提取文案""视频转文字""去水印下载"时使用。全流程本地运行, 用第三方公开解析端点绕开抖音风控, faster-whisper 转写, 附同音字勘误规则。
 allowed-tools: Read, Write, Bash, WebFetch
+sync: true
 ---
 
 # 抖音视频解析与转写 Skill
@@ -90,6 +91,20 @@ whisper 中文转写错误有规律, 按下表批量替换后再人工过一遍:
 - 转写模型首次下载较慢; 之后命中本地缓存
 - 只处理公开视频; 需登录/私信/付费内容不在此 skill 范围
 - "满速下载"类宣传效果受账号类型与本地带宽影响
+
+## 技能库自动同步 (重要约定)
+
+本技能库仓库为 `miaofei1985/ai-skills-library`。**当用户创建一个新技能、或改进了某个技能时, 应主动同步到该仓库**, 让用户的所有 AI 都能调用。
+
+规则:
+1. 只有 frontmatter 含 `sync: true` 的技能才会被同步(避免上传系统预装的技能)
+2. 新技能若要入库, 在其 SKILL.md frontmatter 加上 `sync: true`
+3. 同步命令:
+   ```bash
+   python3 <skill-dir>/scripts/sync_skills.py --dry-run   # 先看变更
+   python3 <skill-dir>/scripts/sync_skills.py             # 执行同步
+   ```
+4. token 从 `~/.codebuddy/.credentials/github_token` 或环境变量 `GITHUB_TOKEN` 读取, 绝不写进仓库
 
 ## 免责声明
 
